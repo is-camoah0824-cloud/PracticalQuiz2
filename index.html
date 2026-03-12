@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Practical Quiz 2</title>
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; }
+    #info {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      background: rgba(0,0,0,0.55); color: #fff;
+      font-family: 'Segoe UI', sans-serif; font-size: 13px;
+      padding: 8px 18px; border-radius: 20px;
+      pointer-events: none; z-index: 99; letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+<a-scene
+  background="color: #5aabf0"
+  shadow="type: pcfsoft"
+  renderer="colorManagement: true; physicallyCorrectLights: true"
+  fog="type: linear; color: #a8d4f0; near: 55; far: 130"
+>
+
+  <a-assets>
+    <img id="milo-tex" src="images/milo.png" />
+    <img id="milk-tex" src="images/milk.jpg" />
+  </a-assets>
+
+  <!-- ===== LIGHTING ===== -->
+  <a-light type="directional" color="#FFF5D6" intensity="1.8"
+    position="10 18 6" cast-shadow="true"
+    shadow-camera-left="-40" shadow-camera-right="40"
+    shadow-camera-top="40" shadow-camera-bottom="-40">
+  </a-light>
+  <a-light type="ambient" color="#B0D8FF" intensity="0.65"></a-light>
+  <a-light type="directional" color="#D0EFFF" intensity="0.4" position="-6 8 -4"></a-light>
+  <a-light type="point" color="#FFD580" intensity="0.9" distance="5" decay="2" position="0 1.5 -1"
+    animation="property: intensity; from: 0.9; to: 0.4; dur: 2000; dir: alternate; loop: true; easing: easeInOutSine">
+  </a-light>
+
+  <!-- ===== SKY ===== -->
+  <a-sky color="#4a9fe0"></a-sky>
+  <a-cylinder position="0 -2 0" radius="130" height="14" open-ended="true"
+    material="shader:flat; color:#c8e8f8; side:back; opacity:0.8; transparent:true"></a-cylinder>
+
+  <!-- Sun -->
+  <a-sphere position="20 28 -80" radius="2.5"
+    material="shader:flat; color:#FFF5A0; emissive:#FFE030; emissiveIntensity:1"></a-sphere>
+  <a-sphere position="20 28 -80" radius="3.8"
+    material="shader:flat; color:#FFE88A; opacity:0.18; transparent:true"></a-sphere>
+
+  <!-- ===== CLOUDS HIGH ===== -->
+  <a-entity position="-35 26 -65"
+    animation="property:position;from:-35 26 -65;to:35 26 -65;dur:100000;loop:true;easing:linear">
+    <a-sphere radius="3.2" color="#fff" material="shader:flat;opacity:0.62;transparent:true"></a-sphere>
+    <a-sphere radius="2.4" color="#f0f4ff" material="shader:flat;opacity:0.56;transparent:true" position="4.5 0.5 0"></a-sphere>
+    <a-sphere radius="2.0" color="#fff" material="shader:flat;opacity:0.5;transparent:true" position="-4.0 0.3 0"></a-sphere>
+    <a-sphere radius="2.8" color="#eef2ff" material="shader:flat;opacity:0.54;transparent:true" position="1.8 1.4 0"></a-sphere>
+    <a-sphere radius="1.6" color="#fff" material="shader:flat;opacity:0.46;transparent:true" position="8.0 0.1 0"></a-sphere>
+  </a-entity>
+  <a-entity position="18 24 -72"
+    animation="property:position;from:18 24 -72;to:-28 24 -72;dur:85000;loop:true;easing:linear">
+    <a-sphere radius="2.8" color="#fff" material="shader:flat;opacity:0.56;transparent:true"></a-sphere>
+    <a-sphere radius="2.0" color="#f5f5ff" material="shader:flat;opacity:0.50;transparent:true" position="3.5 0.5 0"></a-sphere>
+    <a-sphere radius="1.6" color="#fff" material="shader:flat;opacity:0.48;transparent:true" position="-3.2 0.2 0"></a-sphere>
+    <a-sphere radius="2.2" color="#eef0ff" material="shader:flat;opacity:0.50;transparent:true" position="1.2 1.1 0"></a-sphere>
+  </a-entity>
+  <a-entity position="-12 29 -85"
+    animation="property:position;from:-12 29 -85;to:28 29 -85;dur:120000;loop:true;easing:linear">
+    <a-sphere radius="3.0" color="#fff" material="shader:flat;opacity:0.50;transparent:true"></a-sphere>
+    <a-sphere radius="2.2" color="#f0f0ff" material="shader:flat;opacity:0.45;transparent:true" position="4.2 0.4 0"></a-sphere>
+    <a-sphere radius="1.8" color="#fff" material="shader:flat;opacity:0.42;transparent:true" position="-3.6 0.3 0"></a-sphere>
+  </a-entity>
+
+  <!-- ===== CLOUDS MID ===== -->
+  <a-entity position="-22 18 -42"
+    animation="property:position;from:-22 18 -42;to:24 18 -42;dur:60000;loop:true;easing:linear">
+    <a-sphere radius="3.8" color="#fff" material="shader:flat;opacity:0.91;transparent:true"></a-sphere>
+    <a-sphere radius="2.8" color="#f8f8ff" material="shader:flat;opacity:0.87;transparent:true" position="5.0 0.8 0"></a-sphere>
+    <a-sphere radius="2.2" color="#fff" material="shader:flat;opacity:0.84;transparent:true" position="-4.2 0.5 0"></a-sphere>
+    <a-sphere radius="3.0" color="#f0f0ff" material="shader:flat;opacity:0.82;transparent:true" position="1.8 1.6 0"></a-sphere>
+    <a-sphere radius="2.0" color="#fff" material="shader:flat;opacity:0.78;transparent:true" position="8.5 0.1 0"></a-sphere>
+    <a-sphere radius="3.5" color="#e8eeff" material="shader:flat;opacity:0.38;transparent:true" position="1.2 -1.8 0" scale="1 0.45 1"></a-sphere>
+  </a-entity>
+  <a-entity position="14 17 -46"
+    animation="property:position;from:14 17 -46;to:-20 17 -46;dur:72000;loop:true;easing:linear">
+    <a-sphere radius="3.2" color="#fff" material="shader:flat;opacity:0.88;transparent:true"></a-sphere>
+    <a-sphere radius="2.4" color="#f5f8ff" material="shader:flat;opacity:0.84;transparent:true" position="4.2 0.7 0"></a-sphere>
+    <a-sphere radius="1.9" color="#fff" material="shader:flat;opacity:0.82;transparent:true" position="-3.4 0.5 0"></a-sphere>
+    <a-sphere radius="2.6" color="#f0f2ff" material="shader:flat;opacity:0.80;transparent:true" position="1.4 1.4 0"></a-sphere>
+    <a-sphere radius="2.8" color="#eaeeff" material="shader:flat;opacity:0.36;transparent:true" position="0.9 -1.4 0" scale="1 0.42 1"></a-sphere>
+  </a-entity>
+
+  <!-- ===== CLOUDS LOW ===== -->
+  <a-entity position="-14 12 -24"
+    animation="property:position;from:-14 12 -24;to:18 12 -24;dur:45000;loop:true;easing:linear">
+    <a-sphere radius="4.2" color="#fff" material="shader:flat;opacity:0.93;transparent:true"></a-sphere>
+    <a-sphere radius="3.2" color="#f5f5ff" material="shader:flat;opacity:0.88;transparent:true" position="5.5 0.9 0"></a-sphere>
+    <a-sphere radius="2.6" color="#fff" material="shader:flat;opacity:0.85;transparent:true" position="-4.8 0.5 0"></a-sphere>
+    <a-sphere radius="3.6" color="#f0f0ff" material="shader:flat;opacity:0.82;transparent:true" position="1.8 2.0 0"></a-sphere>
+    <a-sphere radius="4.0" color="#e8eeff" material="shader:flat;opacity:0.40;transparent:true" position="1.4 -2.0 0" scale="1 0.44 1"></a-sphere>
+  </a-entity>
+  <a-entity position="12 13 -28"
+    animation="property:position;from:12 13 -28;to:-16 13 -28;dur:55000;loop:true;easing:linear">
+    <a-sphere radius="3.8" color="#fff" material="shader:flat;opacity:0.92;transparent:true"></a-sphere>
+    <a-sphere radius="2.8" color="#f8faff" material="shader:flat;opacity:0.88;transparent:true" position="5.0 0.8 0"></a-sphere>
+    <a-sphere radius="2.2" color="#fff" material="shader:flat;opacity:0.84;transparent:true" position="-4.0 0.5 0"></a-sphere>
+    <a-sphere radius="3.0" color="#f2f2ff" material="shader:flat;opacity:0.82;transparent:true" position="1.2 1.6 0"></a-sphere>
+    <a-sphere radius="3.2" color="#eaeeff" material="shader:flat;opacity:0.38;transparent:true" position="0.9 -1.6 0" scale="1 0.42 1"></a-sphere>
+  </a-entity>
+
+  <!-- ===== BIRDS V-FORMATION 1 ===== -->
+  <a-entity animation="property:position;from:-40 14 -28;to:40 15 -22;dur:28000;loop:true;easing:linear">
+    <a-entity>
+      <a-box width="0.4" height="0.05" depth="0.12" color="#222"></a-box>
+      <a-box width="0.22" height="0.04" depth="0.09" color="#222" position="0.30 0.05 0" rotation="0 0 -22" animation="property:rotation;from:0 0 -22;to:0 0 22;dur:320;loop:true;dir:alternate"></a-box>
+      <a-box width="0.22" height="0.04" depth="0.09" color="#222" position="-0.30 0.05 0" rotation="0 0 22" animation="property:rotation;from:0 0 22;to:0 0 -22;dur:320;loop:true;dir:alternate"></a-box>
+    </a-entity>
+    <a-entity position="1.4 -0.3 0.9">
+      <a-box width="0.32" height="0.04" depth="0.10" color="#222"></a-box>
+      <a-box width="0.18" height="0.035" depth="0.08" color="#222" position="0.24 0.04 0" rotation="0 0 -20" animation="property:rotation;from:0 0 -20;to:0 0 20;dur:340;loop:true;dir:alternate"></a-box>
+      <a-box width="0.18" height="0.035" depth="0.08" color="#222" position="-0.24 0.04 0" rotation="0 0 20" animation="property:rotation;from:0 0 20;to:0 0 -20;dur:340;loop:true;dir:alternate"></a-box>
+    </a-entity>
+    <a-entity position="-1.4 -0.3 0.9">
+      <a-box width="0.32" height="0.04" depth="0.10" color="#222"></a-box>
+      <a-box width="0.18" height="0.035" depth="0.08" color="#222" position="0.24 0.04 0" rotation="0 0 -20" animation="property:rotation;from:0 0 -20;to:0 0 20;dur:360;loop:true;dir:alternate"></a-box>
+      <a-box width="0.18" height="0.035" depth="0.08" color="#222" position="-0.24 0.04 0" rotation="0 0 20" animation="property:rotation;from:0 0 20;to:0 0 -20;dur:360;loop:true;dir:alternate"></a-box>
+    </a-entity>
+    <a-entity position="2.8 -0.6 1.8">
+      <a-box width="0.28" height="0.04" depth="0.09" color="#222"></a-box>
+      <a-box width="0.16" height="0.03" depth="0.07" color="#222" position="0.22 0.04 0" rotation="0 0 -18" animation="property:rotation;from:0 0 -18;to:0 0 18;dur:310;loop:true;dir:alternate"></a-box>
+      <a-box width="0.16" height="0.03" depth="0.07" color="#222" position="-0.22 0.04 0" rotation="0 0 18" animation="property:rotation;from:0 0 18;to:0 0 -18;dur:310;loop:true;dir:alternate"></a-box>
+    </a-entity>
+    <a-entity position="-2.8 -0.6 1.8">
+      <a-box width="0.28" height="0.04" depth="0.09" color="#222"></a-box>
+      <a-box width="0.16" height="0.03" depth="0.07" color="#222" position="0.22 0.04 0" rotation="0 0 -18" animation="property:rotation;from:0 0 -18;to:0 0 18;dur:330;loop:true;dir:alternate"></a-box>
+      <a-box width="0.16" height="0.03" depth="0.07" color="#222" position="-0.22 0.04 0" rotation="0 0 18" animation="property:rotation;from:0 0 18;to:0 0 -18;dur:330;loop:true;dir:alternate"></a-box>
+    </a-entity>
+  </a-entity>
+
+  <!-- BIRDS V-FORMATION 2 -->
+  <a-entity animation="property:position;from:36 19 -55;to:-36 18 -50;dur:36000;loop:true;easing:linear">
+    <a-entity>
+      <a-box width="0.36" height="0.04" depth="0.11" color="#1a1a1a"></a-box>
+      <a-box width="0.19" height="0.03" depth="0.08" color="#1a1a1a" position="0.27 0.04 0" rotation="0 0 -20" animation="property:rotation;from:0 0 -20;to:0 0 20;dur:300;loop:true;dir:alternate"></a-box>
+      <a-box width="0.19" height="0.03" depth="0.08" color="#1a1a1a" position="-0.27 0.04 0" rotation="0 0 20" animation="property:rotation;from:0 0 20;to:0 0 -20;dur:300;loop:true;dir:alternate"></a-box>
+    </a-entity>
+    <a-entity position="1.2 -0.2 0.8">
+      <a-box width="0.28" height="0.035" depth="0.09" color="#1a1a1a"></a-box>
+      <a-box width="0.15" height="0.03" depth="0.07" color="#1a1a1a" position="0.20 0.03 0" rotation="0 0 -18" animation="property:rotation;from:0 0 -18;to:0 0 18;dur:320;loop:true;dir:alternate"></a-box>
+      <a-box width="0.15" height="0.03" depth="0.07" color="#1a1a1a" position="-0.20 0.03 0" rotation="0 0 18" animation="property:rotation;from:0 0 18;to:0 0 -18;dur:320;loop:true;dir:alternate"></a-box>
+    </a-entity>
+    <a-entity position="-1.2 -0.2 0.8">
+      <a-box width="0.28" height="0.035" depth="0.09" color="#1a1a1a"></a-box>
+      <a-box width="0.15" height="0.03" depth="0.07" color="#1a1a1a" position="0.20 0.03 0" rotation="0 0 -18" animation="property:rotation;from:0 0 -18;to:0 0 18;dur:350;loop:true;dir:alternate"></a-box>
+      <a-box width="0.15" height="0.03" depth="0.07" color="#1a1a1a" position="-0.20 0.03 0" rotation="0 0 18" animation="property:rotation;from:0 0 18;to:0 0 -18;dur:350;loop:true;dir:alternate"></a-box>
+    </a-entity>
+  </a-entity>
+
+  <!-- Solo bird -->
+  <a-entity animation="property:position;from:-20 8 -14;to:20 9 -9;dur:22000;loop:true;easing:linear">
+    <a-box width="0.38" height="0.05" depth="0.11" color="#333"></a-box>
+    <a-box width="0.20" height="0.04" depth="0.09" color="#333" position="0.28 0.05 0" rotation="0 0 -24" animation="property:rotation;from:0 0 -24;to:0 0 24;dur:360;loop:true;dir:alternate"></a-box>
+    <a-box width="0.20" height="0.04" depth="0.09" color="#333" position="-0.28 0.05 0" rotation="0 0 24" animation="property:rotation;from:0 0 24;to:0 0 -24;dur:360;loop:true;dir:alternate"></a-box>
+  </a-entity>
+
+  <!-- ================================================================
+       GROUND — one continuous flat surface covering everything
+       Road sits at Y=0.02, cars at Y=0 so wheels touch at Y=0.34
+       ================================================================ -->
+  <a-plane position="0 0 30" rotation="-90 0 0" width="200" height="200"
+    color="#4a8c40" material="roughness:1; metalness:0"></a-plane>
+
+  <!-- ================================================================
+       PATIO ZONE
+       ================================================================ -->
+  <a-plane position="0 0.005 0" rotation="-90 0 0" width="9" height="9"
+    color="#C8B99A" material="roughness:1; metalness:0"></a-plane>
+  <a-box position="0 0.01 2.0"  width="9.1" depth="0.08" height="0.03" color="#A8987A"></a-box>
+  <a-box position="0 0.01 -2.0" width="9.1" depth="0.08" height="0.03" color="#A8987A"></a-box>
+  <a-box position="2.0 0.01 0"  width="0.08" depth="9.1" height="0.03" color="#A8987A"></a-box>
+  <a-box position="-2.0 0.01 0" width="0.08" depth="9.1" height="0.03" color="#A8987A"></a-box>
+  <a-box position="0 0.01 0"    width="9.1" depth="0.08" height="0.03" color="#A8987A"></a-box>
+  <a-box position="0 0.01 0"    width="0.08" depth="9.1" height="0.03" color="#A8987A"></a-box>
+
+  <!-- ================================================================
+       RESTAURANT BACK WALL
+       ================================================================ -->
+  <a-box position="0 2.1 -5.5" width="18" height="4.2" depth="0.3" color="#E8DCC8" material="roughness:0.9"></a-box>
+
+  <!-- Window LEFT -->
+  <a-box position="-2.8 2.2 -5.35" width="2.5" height="1.9" depth="0.08" color="#111" material="opacity:0.75;transparent:true"></a-box>
+  <a-box position="-2.8 2.2 -5.36" width="2.5" height="1.9" depth="0.05" color="#FFD070"
+    material="opacity:0.38;transparent:true;emissive:#FF9922;emissiveIntensity:0.5"
+    animation="property:components.material.material.emissiveIntensity;from:0.5;to:0.18;dur:2200;dir:alternate;loop:true;easing:easeInOutSine">
+  </a-box>
+  <a-box position="-2.8 3.2  -5.28" width="2.65" height="0.1" depth="0.18" color="#7B5C3A"></a-box>
+  <a-box position="-2.8 1.22 -5.28" width="2.65" height="0.1" depth="0.18" color="#7B5C3A"></a-box>
+  <a-box position="-4.09 2.2 -5.28" width="0.1" height="2.1" depth="0.18" color="#7B5C3A"></a-box>
+  <a-box position="-1.51 2.2 -5.28" width="0.1" height="2.1" depth="0.18" color="#7B5C3A"></a-box>
+  <a-box position="-2.8 2.2 -5.28" width="2.65" height="0.08" depth="0.14" color="#7B5C3A"></a-box>
+  <a-box position="-2.8 2.2 -5.28" width="0.08" height="2.1" depth="0.14" color="#7B5C3A"></a-box>
+
+  <!-- Window RIGHT -->
+  <a-box position="2.8 2.2 -5.35" width="2.5" height="1.9" depth="0.08" color="#111" material="opacity:0.75;transparent:true"></a-box>
+  <a-box position="2.8 2.2 -5.36" width="2.5" height="1.9" depth="0.05" color="#FFD070"
+    material="opacity:0.38;transparent:true;emissive:#FF9922;emissiveIntensity:0.42"
+    animation="property:components.material.material.emissiveIntensity;from:0.42;to:0.15;dur:2700;dir:alternate;loop:true;easing:easeInOutSine">
+  </a-box>
+  <a-box position="2.8 3.2  -5.28" width="2.65" height="0.1" depth="0.18" color="#7B5C3A"></a-box>
+  <a-box position="2.8 1.22 -5.28" width="2.65" height="0.1" depth="0.18" color="#7B5C3A"></a-box>
+  <a-box position="1.51 2.2 -5.28" width="0.1" height="2.1" depth="0.18" color="#7B5C3A"></a-box>
+  <a-box position="4.09 2.2 -5.28" width="0.1" height="2.1" depth="0.18" color="#7B5C3A"></a-box>
+  <a-box position="2.8 2.2 -5.28" width="2.65" height="0.08" depth="0.14" color="#7B5C3A"></a-box>
+  <a-box position="2.8 2.2 -5.28" width="0.08" height="2.1" depth="0.14" color="#7B5C3A"></a-box>
+
+  <!-- ===== DOOR — static, slightly ajar ===== -->
+  <!-- Door frame -->
+  <a-box position="7.0 1.2 -5.28" width="1.3" height="2.55" depth="0.22" color="#6D4C41"></a-box>
+  <!-- Door panel — static, slightly open (rotation 0 -25 0 = ajar) -->
+  <a-box position="7.55 1.1 -5.15" width="1.05" height="2.2" depth="0.09" color="#8D5A3C"
+    material="roughness:0.7" rotation="0 -25 0">
+  </a-box>
+  
+  <!-- Door threshold step -->
+  <a-box position="7.0 0.04 -5.1" width="1.1" height="0.08" depth="0.5" color="#B0A090"></a-box>
+
+  <!-- Restaurant sign -->
+  <a-box position="0 3.6 -5.18" width="5.0" height="0.72" depth="0.2" color="#5D3A1A" material="roughness:0.8"></a-box>
+  <a-box position="0 3.6 -5.07" width="4.8" height="0.56" depth="0.05" color="#F5E6C8" material="roughness:0.9"></a-box>
+  <a-box position="-1.5 3.6 -5.04" width="0.12" height="0.36" depth="0.04" color="#8B3A0A"></a-box>
+  <a-box position="-0.8 3.6 -5.04" width="0.12" height="0.36" depth="0.04" color="#8B3A0A"></a-box>
+  <a-box position="-1.15 3.72 -5.04" width="0.44" height="0.1" depth="0.04" color="#8B3A0A"></a-box>
+  <a-box position="-1.15 3.48 -5.04" width="0.44" height="0.1" depth="0.04" color="#8B3A0A"></a-box>
+  <a-box position="0.2 3.6 -5.04" width="0.12" height="0.36" depth="0.04" color="#8B3A0A"></a-box>
+  <a-box position="0.44 3.72 -5.04" width="0.26" height="0.1" depth="0.04" color="#8B3A0A"></a-box>
+  <a-box position="0.44 3.48 -5.04" width="0.26" height="0.1" depth="0.04" color="#8B3A0A"></a-box>
+  <a-box position="1.2 3.48 -5.04" width="0.12" height="0.36" depth="0.04" color="#8B3A0A"></a-box>
+  <a-box position="1.45 3.72 -5.04" width="0.32" height="0.1" depth="0.04" color="#8B3A0A"></a-box>
+
+  <!-- Wall lanterns -->
+  <a-entity position="-7 2.9 -5.18">
+    <a-box width="0.14" height="0.04" depth="0.45" color="#7B5C3A"></a-box>
+    <a-cylinder radius="0.11" height="0.30" color="#FFD54F" position="0 -0.20 0.18"
+      material="opacity:0.82;transparent:true;emissive:#FFA000;emissiveIntensity:0.8"
+      animation="property:components.material.material.emissiveIntensity;from:0.8;to:0.28;dur:1700;dir:alternate;loop:true"></a-cylinder>
+    <a-cone radius-bottom="0.12" radius-top="0.01" height="0.08" color="#6B4423" position="0 -0.04 0.18"></a-cone>
+    <a-light type="point" color="#FFB830" intensity="0.55" distance="4" decay="2" position="0 -0.20 0.18"
+      animation="property:intensity;from:0.55;to:0.18;dur:1700;dir:alternate;loop:true"></a-light>
+  </a-entity>
+  <a-entity position="7 2.9 -5.18">
+    <a-box width="0.14" height="0.04" depth="0.45" color="#7B5C3A"></a-box>
+    <a-cylinder radius="0.11" height="0.30" color="#FFD54F" position="0 -0.20 0.18"
+      material="opacity:0.82;transparent:true;emissive:#FFA000;emissiveIntensity:0.7"
+      animation="property:components.material.material.emissiveIntensity;from:0.7;to:0.22;dur:2100;dir:alternate;loop:true"></a-cylinder>
+    <a-cone radius-bottom="0.12" radius-top="0.01" height="0.08" color="#6B4423" position="0 -0.04 0.18"></a-cone>
+  </a-entity>
+
+  <!-- Roof overhang -->
+  <a-box position="0 4.08 -2.8" width="18" height="0.14" depth="5.5" color="#8B6F5E" material="roughness:0.9"></a-box>
+
+  <!-- ================================================================
+       UMBRELLA
+       ================================================================ -->
+  <a-cylinder position="0 1.5 0" radius="0.045" height="3.0" color="#7B5C3A"></a-cylinder>
+  <a-cone position="0 3.05 0" radius-bottom="2.8" radius-top="0.05" height="0.7"
+    color="#E74C3C" material="roughness:0.8;side:double" shadow="receive:true"></a-cone>
+  <a-box position="0 3.05 0" width="5.7" height="0.06" depth="0.06" color="#C0392B"></a-box>
+  <a-box position="0 3.05 0" width="0.06" height="0.06" depth="5.7" color="#C0392B"></a-box>
+  <a-box position="0 3.05 0" width="5.7" height="0.06" depth="0.06" color="#C0392B" rotation="0 45 0"></a-box>
+  <a-box position="0 3.05 0" width="0.06" height="0.06" depth="5.7" color="#C0392B" rotation="0 45 0"></a-box>
+
+  <!-- ================================================================
+       TABLE — round
+       ================================================================ -->
+  <a-cylinder position="0 0.78 0" radius="1.05" height="0.08"
+    color="#8B5E3C" material="roughness:0.5;metalness:0.05" shadow="cast:true;receive:true"></a-cylinder>
+  <a-cylinder position="0 0.39 0" radius="0.06" height="0.78" color="#6B4423"></a-cylinder>
+  <a-box position="0 0.04 0" width="0.9" height="0.06" depth="0.14" color="#6B4423"></a-box>
+  <a-box position="0 0.04 0" width="0.14" height="0.06" depth="0.9" color="#6B4423"></a-box>
+
+  <!-- TABLE ITEMS -->
+  <!-- Milo Tin -->
+  <a-entity position="-0.38 0.86 -0.18">
+    <a-cylinder radius="0.10" height="0.27"
+      material="src: #milo-tex; roughness: 0.4; metalness: 0.3"
+      shadow="cast:true"></a-cylinder>
+    <a-cylinder radius="0.106" height="0.035" color="#4CAF50" position="0 0.148 0" material="metalness:0.4"></a-cylinder>
+    <a-cylinder radius="0.106" height="0.022" color="#388E3C" position="0 -0.14 0" material="metalness:0.4"></a-cylinder>
+  </a-entity>
+  <!-- Milk Tin -->
+  <a-entity position="0.38 0.86 -0.18">
+    <a-cylinder radius="0.096" height="0.25"
+      material="src: #milk-tex; roughness: 0.3; metalness: 0.5"
+      shadow="cast:true"></a-cylinder>
+    <a-cylinder radius="0.102" height="0.032" color="#B0BEC5" position="0 0.136 0" material="metalness:0.7"></a-cylinder>
+    <a-cylinder radius="0.102" height="0.020" color="#90A4AE" position="0 -0.128 0" material="metalness:0.7"></a-cylinder>
+  </a-entity>
+  <!-- Cup 1 -->
+  <a-entity position="-0.38 0.830 0.42">
+    <a-cylinder radius="0.115" height="0.012" color="#C8A96E" material="roughness:0.9"></a-cylinder>
+    <a-cone radius-bottom="0.072" radius-top="0.092" height="0.155"
+      color="#F5F5F5" material="roughness:0.4;side:double" position="0 0.09 0" shadow="cast:true"></a-cone>
+    <a-cylinder radius="0.094" height="0.012" color="#E0E0E0" position="0 0.172 0"></a-cylinder>
+    <a-torus radius="0.068" radius-tubular="0.011" rotation="0 0 90" color="#D0D0D0" position="0.10 0.10 0"></a-torus>
+    <a-cylinder radius="0.085" height="0.008" color="#8B4513" position="0 0.162 0"></a-cylinder>
+  </a-entity>
+  <!-- Cup 2 -->
+  <a-entity position="0.38 0.830 0.42">
+    <a-cylinder radius="0.115" height="0.012" color="#C8A96E" material="roughness:0.9"></a-cylinder>
+    <a-cone radius-bottom="0.072" radius-top="0.092" height="0.155"
+      color="#FFCCBC" material="roughness:0.4;side:double" position="0 0.09 0" shadow="cast:true"></a-cone>
+    <a-cylinder radius="0.094" height="0.012" color="#FFAB91" position="0 0.172 0"></a-cylinder>
+    <a-torus radius="0.068" radius-tubular="0.011" rotation="0 0 90" color="#FF8A65" position="-0.10 0.10 0"></a-torus>
+    <a-cylinder radius="0.085" height="0.008" color="#3E2723" position="0 0.162 0"></a-cylinder>
+  </a-entity>
+  <!-- Vase -->
+  <a-entity position="0 0.83 0.22">
+    <a-cylinder radius="0.04" height="0.16" color="#78909C" material="roughness:0.3;metalness:0.5"></a-cylinder>
+    <a-sphere radius="0.03" color="#FF4081" position="0 0.12 0"></a-sphere>
+    <a-sphere radius="0.025" color="#FF9800" position="0.04 0.13 0.02"></a-sphere>
+    <a-sphere radius="0.025" color="#FFEB3B" position="-0.03 0.14 -0.01"></a-sphere>
+  </a-entity>
+  <!-- Table lantern -->
+  <a-entity position="0 0.86 -0.5">
+    <a-cylinder radius="0.06" height="0.04" color="#9E8060" material="roughness:0.7;metalness:0.3"></a-cylinder>
+    <a-cylinder radius="0.048" height="0.13" color="#FFD54F" position="0 0.085 0"
+      material="opacity:0.76;transparent:true;emissive:#FFA000;emissiveIntensity:0.72"
+      animation="property:components.material.material.emissiveIntensity;from:0.72;to:0.22;dur:1600;dir:alternate;loop:true;easing:easeInOutSine">
+    </a-cylinder>
+    <a-cone radius-bottom="0.058" radius-top="0.01" height="0.068" color="#9E8060" position="0 0.182 0"></a-cone>
+    <a-torus radius="0.044" radius-tubular="0.007" rotation="90 0 0" color="#9E8060" position="0 0.182 0"></a-torus>
+  </a-entity>
+
+  <!-- ================================================================
+       3 CHAIRS — all facing inward
+       ================================================================ -->
+  <!-- Chair 1: front -->
+  <a-entity position="0 0 1.62" rotation="0 180 0">
+    <a-box position="0 0.46 0" width="0.52" height="0.06" depth="0.50" color="#A0522D" material="roughness:0.7" shadow="cast:true"></a-box>
+    <a-box position="0 0.50 0" width="0.48" height="0.06" depth="0.46" color="#E57373" material="roughness:0.9"></a-box>
+    <a-box position="0 0.82 -0.22" width="0.52" height="0.62" depth="0.06" color="#A0522D"></a-box>
+    <a-box position="0 1.13 -0.22" width="0.52" height="0.05" depth="0.09" color="#8B4513"></a-box>
+    <a-cylinder position=" 0.21 0.22  0.19" radius="0.028" height="0.44" color="#7B3B0D"></a-cylinder>
+    <a-cylinder position="-0.21 0.22  0.19" radius="0.028" height="0.44" color="#7B3B0D"></a-cylinder>
+    <a-cylinder position=" 0.21 0.22 -0.21" radius="0.028" height="0.44" color="#7B3B0D"></a-cylinder>
+    <a-cylinder position="-0.21 0.22 -0.21" radius="0.028" height="0.44" color="#7B3B0D"></a-cylinder>
+  </a-entity>
+  <!-- Chair 2: left -->
+  <a-entity position="-1.62 0 0" rotation="0 90 0">
+    <a-box position="0 0.46 0" width="0.52" height="0.06" depth="0.50" color="#A0522D" material="roughness:0.7" shadow="cast:true"></a-box>
+    <a-box position="0 0.50 0" width="0.48" height="0.06" depth="0.46" color="#8BC34A" material="roughness:0.9"></a-box>
+    <a-box position="0 0.82 -0.22" width="0.52" height="0.62" depth="0.06" color="#A0522D"></a-box>
+    <a-box position="0 1.13 -0.22" width="0.52" height="0.05" depth="0.09" color="#8B4513"></a-box>
+    <a-cylinder position=" 0.21 0.22  0.19" radius="0.028" height="0.44" color="#7B3B0D"></a-cylinder>
+    <a-cylinder position="-0.21 0.22  0.19" radius="0.028" height="0.44" color="#7B3B0D"></a-cylinder>
+    <a-cylinder position=" 0.21 0.22 -0.21" radius="0.028" height="0.44" color="#7B3B0D"></a-cylinder>
+    <a-cylinder position="-0.21 0.22 -0.21" radius="0.028" height="0.44" color="#7B3B0D"></a-cylinder>
+  </a-entity>
+  <!-- Chair 3: right -->
+  <a-entity position="1.62 0 0" rotation="0 -90 0">
+    <a-box position="0 0.46 0" width="0.52" height="0.06" depth="0.50" color="#A0522D" material="roughness:0.7" shadow="cast:true"></a-box>
+    <a-box position="0 0.50 0" width="0.48" height="0.06" depth="0.46" color="#64B5F6" material="roughness:0.9"></a-box>
+    <a-box position="0 0.82 -0.22" width="0.52" height="0.62" depth="0.06" color="#A0522D"></a-box>
+    <a-box position="0 1.13 -0.22" width="0.52" height="0.05" depth="0.09" color="#8B4513"></a-box>
+    <a-cylinder position=" 0.21 0.22  0.19" radius="0.028" height="0.44" color="#7B3B0D"></a-cylinder>
+    <a-cylinder position="-0.21 0.22  0.19" radius="0.028" height="0.44" color="#7B3B0D"></a-cylinder>
+    <a-cylinder position=" 0.21 0.22 -0.21" radius="0.028" height="0.44" color="#7B3B0D"></a-cylinder>
+    <a-cylinder position="-0.21 0.22 -0.21" radius="0.028" height="0.44" color="#7B3B0D"></a-cylinder>
+  </a-entity>
+
+  <!-- ================================================================
+       FENCE — separating patio from corridor (Z=5.5)
+       ================================================================ -->
+  <a-box position="-5.0 0.55 5.5" width="8.0" height="1.1" depth="0.12" color="#A1887F" material="roughness:1"></a-box>
+  <a-box position=" 5.0 0.55 5.5" width="8.0" height="1.1" depth="0.12" color="#A1887F" material="roughness:1"></a-box>
+  <a-box position="-1.0 0.70 5.5" width="0.22" height="1.4" depth="0.22" color="#6D4C41"></a-box>
+  <a-box position=" 1.0 0.70 5.5" width="0.22" height="1.4" depth="0.22" color="#6D4C41"></a-box>
+  <a-box position="-9.0 0.70 5.5" width="0.18" height="1.3" depth="0.18" color="#8D6E63"></a-box>
+  <a-box position="-6.5 0.70 5.5" width="0.18" height="1.3" depth="0.18" color="#8D6E63"></a-box>
+  <a-box position="-4.0 0.70 5.5" width="0.18" height="1.3" depth="0.18" color="#8D6E63"></a-box>
+  <a-box position=" 4.0 0.70 5.5" width="0.18" height="1.3" depth="0.18" color="#8D6E63"></a-box>
+  <a-box position=" 6.5 0.70 5.5" width="0.18" height="1.3" depth="0.18" color="#8D6E63"></a-box>
+  <a-box position=" 9.0 0.70 5.5" width="0.18" height="1.3" depth="0.18" color="#8D6E63"></a-box>
+  <a-box position="-5.0 1.12 5.5" width="8.2" height="0.10" depth="0.10" color="#A1887F"></a-box>
+  <a-box position=" 5.0 1.12 5.5" width="8.2" height="0.10" depth="0.10" color="#A1887F"></a-box>
+  <a-box position="-9.0 0.55 0" width="0.12" height="1.1" depth="11" color="#A1887F" material="roughness:1"></a-box>
+  <a-box position=" 9.0 0.55 0" width="0.12" height="1.1" depth="11" color="#A1887F" material="roughness:1"></a-box>
+  <a-box position="0 0.55 -5.6" width="18" height="1.1" depth="0.12" color="#A1887F" material="roughness:1"></a-box>
+
+  <!-- Potted plants by gate -->
+  <a-entity position="-6.5 0 5.3">
+    <a-cone radius-bottom="0.22" radius-top="0.28" height="0.38" color="#BF8C60"></a-cone>
+    <a-cylinder radius="0.27" height="0.04" color="#5D4037" position="0 0.21 0"></a-cylinder>
+    <a-cylinder radius="0.025" height="0.5" color="#4CAF50" position="0 0.48 0"></a-cylinder>
+    <a-sphere radius="0.28" color="#388E3C" position="0 0.88 0"></a-sphere>
+    <a-sphere radius="0.07" color="#FF4081" position="-0.10 1.08 0.18"></a-sphere>
+  </a-entity>
+  <a-entity position="6.5 0 5.3">
+    <a-cone radius-bottom="0.22" radius-top="0.28" height="0.38" color="#A0785A"></a-cone>
+    <a-cylinder radius="0.27" height="0.04" color="#5D4037" position="0 0.21 0"></a-cylinder>
+    <a-cylinder radius="0.025" height="0.5" color="#558B2F" position="0 0.48 0"></a-cylinder>
+    <a-sphere radius="0.28" color="#33691E" position="0 0.88 0"></a-sphere>
+    <a-sphere radius="0.07" color="#E040FB" position="0.08 1.08 0.16"></a-sphere>
+  </a-entity>
+  <!-- Corner flower pots -->
+  <a-entity position="-3.8 0 2.8">
+    <a-cone radius-bottom="0.22" radius-top="0.28" height="0.38" color="#BF8C60"></a-cone>
+    <a-cylinder radius="0.27" height="0.04" color="#5D4037" position="0 0.21 0"></a-cylinder>
+    <a-cylinder radius="0.025" height="0.5" color="#4CAF50" position="0 0.48 0"></a-cylinder>
+    <a-sphere radius="0.25" color="#388E3C" position="0 0.88 0"></a-sphere>
+    <a-sphere radius="0.06" color="#FF4081" position="-0.08 1.06 0.18"></a-sphere>
+  </a-entity>
+  <a-entity position="3.8 0 2.8">
+    <a-cone radius-bottom="0.22" radius-top="0.28" height="0.38" color="#A0785A"></a-cone>
+    <a-cylinder radius="0.27" height="0.04" color="#5D4037" position="0 0.21 0"></a-cylinder>
+    <a-cylinder radius="0.025" height="0.5" color="#558B2F" position="0 0.48 0"></a-cylinder>
+    <a-sphere radius="0.25" color="#33691E" position="0 0.88 0"></a-sphere>
+    <a-sphere radius="0.06" color="#E040FB" position="0.08 1.06 0.16"></a-sphere>
+  </a-entity>
+
+  <!-- ================================================================
+       CORRIDOR — Z 5.5 to 11
+       ================================================================ -->
+  <a-plane position="0 0.015 8.25" rotation="-90 0 0" width="18" height="5.5"
+    color="#B4ADA4" material="roughness:0.95"></a-plane>
+  <a-box position="0 0.022 7.0" width="18" depth="0.055" height="0.015" color="#9E9690"></a-box>
+  <a-box position="0 0.022 8.5" width="18" depth="0.055" height="0.015" color="#9E9690"></a-box>
+  <a-box position="0 0.022 10.0" width="18" depth="0.055" height="0.015" color="#9E9690"></a-box>
+  <a-box position="-6 0.022 8.25" width="0.055" depth="5.5" height="0.015" color="#9E9690"></a-box>
+  <a-box position="0 0.022 8.25"  width="0.055" depth="5.5" height="0.015" color="#9E9690"></a-box>
+  <a-box position=" 6 0.022 8.25" width="0.055" depth="5.5" height="0.015" color="#9E9690"></a-box>
+
+  <!-- Lamp posts -->
+  <a-entity position="-8 0 8.5">
+    <a-cylinder radius="0.065" height="4.6" color="#607D8B" position="0 2.3 0"></a-cylinder>
+    <a-box width="1.5" height="0.09" depth="0.09" color="#607D8B" position="0.75 4.52 0"></a-box>
+    <a-cylinder radius="0.15" height="0.30" color="#FFE082" position="1.5 4.30 0"
+      material="opacity:0.9;transparent:true;emissive:#FFCA28;emissiveIntensity:0.85"
+      animation="property:components.material.material.emissiveIntensity;from:0.85;to:0.30;dur:3000;dir:alternate;loop:true">
+    </a-cylinder>
+    <a-light type="point" color="#FFD060" intensity="0.5" distance="5" decay="2" position="1.5 4.15 0"
+      animation="property:intensity;from:0.5;to:0.15;dur:3000;dir:alternate;loop:true"></a-light>
+  </a-entity>
+  <a-entity position="8 0 8.5">
+    <a-cylinder radius="0.065" height="4.6" color="#607D8B" position="0 2.3 0"></a-cylinder>
+    <a-box width="1.5" height="0.09" depth="0.09" color="#607D8B" position="-0.75 4.52 0"></a-box>
+    <a-cylinder radius="0.15" height="0.30" color="#FFE082" position="-1.5 4.30 0"
+      material="opacity:0.9;transparent:true;emissive:#FFCA28;emissiveIntensity:0.75"
+      animation="property:components.material.material.emissiveIntensity;from:0.75;to:0.25;dur:3500;dir:alternate;loop:true">
+    </a-cylinder>
+    <a-light type="point" color="#FFD060" intensity="0.5" distance="5" decay="2" position="-1.5 4.15 0"
+      animation="property:intensity;from:0.5;to:0.15;dur:3500;dir:alternate;loop:true"></a-light>
+  </a-entity>
+
+  <!-- ================================================================
+       ROAD — Z 11 to 18, width 80
+       Flush with ground (Y=0.02), cars travel at Y=0
+       ================================================================ -->
+  <a-plane position="0 0.02 14.5" rotation="-90 0 0" width="80" height="7"
+    color="#3A3A3A" material="roughness:0.92"></a-plane>
+  <!-- Centre dashes -->
+  <a-box position="0 0.03 12.0" width="0.22" depth="1.5" height="0.008" color="#FFEE58"></a-box>
+  <a-box position="0 0.03 13.8" width="0.22" depth="1.5" height="0.008" color="#FFEE58"></a-box>
+  <a-box position="0 0.03 15.6" width="0.22" depth="1.5" height="0.008" color="#FFEE58"></a-box>
+  <a-box position="0 0.03 17.4" width="0.22" depth="1.5" height="0.008" color="#FFEE58"></a-box>
+  <!-- Edge lines -->
+  <a-box position="0 0.03 11.2" width="80" depth="0.18" height="0.008" color="#ffffff" material="opacity:0.75;transparent:true"></a-box>
+  <a-box position="0 0.03 17.8" width="80" depth="0.18" height="0.008" color="#ffffff" material="opacity:0.75;transparent:true"></a-box>
+  <!-- Kerb strips -->
+  <a-box position="0 0.03 11.0" width="80" depth="0.4" height="0.06" color="#A0A0A0"></a-box>
+  <a-box position="0 0.03 18.0" width="80" depth="0.4" height="0.06" color="#A0A0A0"></a-box>
+
+  <!-- ================================================================
+       PARKING LOT — X: 12 to 24, Z: 18 to 27
+       4 bays, each 3 units wide, car aligned parallel to Z axis
+       ================================================================ -->
+  <a-plane position="18 0.022 22.5" rotation="-90 0 0" width="12" height="9"
+    color="#484848" material="roughness:0.95"></a-plane>
+  <!-- Bay dividing lines (along Z depth) -->
+  <a-box position="12.1 0.03 22.5" width="0.14" depth="9" height="0.006" color="#ffffff" material="opacity:0.7;transparent:true"></a-box>
+  <a-box position="15.0 0.03 22.5" width="0.14" depth="9" height="0.006" color="#ffffff" material="opacity:0.7;transparent:true"></a-box>
+  <a-box position="18.0 0.03 22.5" width="0.14" depth="9" height="0.006" color="#ffffff" material="opacity:0.7;transparent:true"></a-box>
+  <a-box position="21.0 0.03 22.5" width="0.14" depth="9" height="0.006" color="#ffffff" material="opacity:0.7;transparent:true"></a-box>
+  <a-box position="24.0 0.03 22.5" width="0.14" depth="9" height="0.006" color="#ffffff" material="opacity:0.7;transparent:true"></a-box>
+  <!-- Stop line at road edge -->
+  <a-box position="18 0.03 18.3" width="12" depth="0.25" height="0.006" color="#ffffff" material="opacity:0.7;transparent:true"></a-box>
+  <!-- Kerb around lot -->
+  <a-box position="12.0 0.03 22.5" width="0.3" depth="9.5" height="0.06" color="#909090"></a-box>
+  <a-box position="24.0 0.03 22.5" width="0.3" depth="9.5" height="0.06" color="#909090"></a-box>
+  <a-box position="18.0 0.03 27.0" width="12.2" depth="0.3" height="0.06" color="#909090"></a-box>
+
+  <!-- Parked car — centred in bay 1 (X centre = 13.5, halfway between 12.1 and 15.0)
+       Car body width=3.6 along X, depth=1.7 along Z.
+       Placed at X=13.55, Z=22.5. Rotation=0 so it aligns with bay lines. -->
+  <a-entity position="13.55 0 22.5">
+    <a-box position="0 0.38 0" width="3.6" height="0.52" depth="1.70" color="#546E7A"></a-box>
+    <a-box position="0 0.82 0.08" width="2.2" height="0.40" depth="1.45" color="#455A64"></a-box>
+    <!-- wheels rotation="90 0 0" → axis along Z, rolls left/right along X -->
+    <a-cylinder radius="0.34" height="0.22" color="#212121" rotation="90 0 0" position=" 1.28 0.34  0.82"></a-cylinder>
+    <a-cylinder radius="0.34" height="0.22" color="#212121" rotation="90 0 0" position="-1.28 0.34  0.82"></a-cylinder>
+    <a-cylinder radius="0.34" height="0.22" color="#212121" rotation="90 0 0" position=" 1.28 0.34 -0.82"></a-cylinder>
+    <a-cylinder radius="0.34" height="0.22" color="#212121" rotation="90 0 0" position="-1.28 0.34 -0.82"></a-cylinder>
+    <a-cylinder radius="0.18" height="0.02" color="#90A4AE" rotation="90 0 0" position=" 1.28 0.34  0.94"></a-cylinder>
+    <a-cylinder radius="0.18" height="0.02" color="#90A4AE" rotation="90 0 0" position="-1.28 0.34  0.94"></a-cylinder>
+    <a-cylinder radius="0.18" height="0.02" color="#90A4AE" rotation="90 0 0" position=" 1.28 0.34 -0.94"></a-cylinder>
+    <a-cylinder radius="0.18" height="0.02" color="#90A4AE" rotation="90 0 0" position="-1.28 0.34 -0.94"></a-cylinder>
+    <a-box position="1.82 0.40  0.58" width="0.06" height="0.20" depth="0.36" color="#FFF9C4" material="emissive:#FFEE58;emissiveIntensity:0.5"></a-box>
+    <a-box position="1.82 0.40 -0.58" width="0.06" height="0.20" depth="0.36" color="#FFF9C4" material="emissive:#FFEE58;emissiveIntensity:0.5"></a-box>
+    <a-box position="-1.82 0.40  0.58" width="0.06" height="0.18" depth="0.32" color="#FF1744" material="emissive:#FF1744;emissiveIntensity:0.7"></a-box>
+    <a-box position="-1.82 0.40 -0.58" width="0.06" height="0.18" depth="0.32" color="#FF1744" material="emissive:#FF1744;emissiveIntensity:0.7"></a-box>
+  </a-entity>
+
+  <!-- ================================================================
+       ANIMATED CARS — travel along X at Y=0
+       Near lane Z=12.5, far lane Z=15.5
+       ================================================================ -->
+
+  <!-- CAR 1 — Red, near lane, left→right -->
+  <a-entity animation="property:position;from:-55 0 12.5;to:55 0 12.5;dur:9000;loop:true;easing:linear">
+    <a-box position="0 0.38 0" width="3.8" height="0.52" depth="1.70" color="#E53935"></a-box>
+    <a-box position="0.2 0.82 0.08" width="2.2" height="0.40" depth="1.46" color="#C62828"></a-box>
+    <a-box position="1.12 0.80 0.08" width="0.08" height="0.36" depth="1.40" color="#90CAF9" material="opacity:0.65;transparent:true"></a-box>
+    <a-cylinder radius="0.34" height="0.22" color="#212121" rotation="90 0 0" position=" 1.28 0.34  0.82"></a-cylinder>
+    <a-cylinder radius="0.34" height="0.22" color="#212121" rotation="90 0 0" position="-1.28 0.34  0.82"></a-cylinder>
+    <a-cylinder radius="0.34" height="0.22" color="#212121" rotation="90 0 0" position=" 1.28 0.34 -0.82"></a-cylinder>
+    <a-cylinder radius="0.34" height="0.22" color="#212121" rotation="90 0 0" position="-1.28 0.34 -0.82"></a-cylinder>
+    <a-cylinder radius="0.18" height="0.02" color="#BDBDBD" rotation="90 0 0" position=" 1.28 0.34  0.94"></a-cylinder>
+    <a-cylinder radius="0.18" height="0.02" color="#BDBDBD" rotation="90 0 0" position="-1.28 0.34  0.94"></a-cylinder>
+    <a-cylinder radius="0.18" height="0.02" color="#BDBDBD" rotation="90 0 0" position=" 1.28 0.34 -0.94"></a-cylinder>
+    <a-cylinder radius="0.18" height="0.02" color="#BDBDBD" rotation="90 0 0" position="-1.28 0.34 -0.94"></a-cylinder>
+    <a-box position="1.92 0.40  0.56" width="0.06" height="0.20" depth="0.38" color="#FFF9C4" material="emissive:#FFEE58;emissiveIntensity:0.6"></a-box>
+    <a-box position="1.92 0.40 -0.56" width="0.06" height="0.20" depth="0.38" color="#FFF9C4" material="emissive:#FFEE58;emissiveIntensity:0.6"></a-box>
+    <a-box position="-1.92 0.40  0.56" width="0.06" height="0.18" depth="0.34" color="#FF1744" material="emissive:#FF1744;emissiveIntensity:0.8"></a-box>
+    <a-box position="-1.92 0.40 -0.56" width="0.06" height="0.18" depth="0.34" color="#FF1744" material="emissive:#FF1744;emissiveIntensity:0.8"></a-box>
+  </a-entity>
+
+  <!-- CAR 2 — Blue, far lane, right→left -->
+  <a-entity animation="property:position;from:55 0 15.5;to:-55 0 15.5;dur:12000;loop:true;easing:linear">
+    <a-box position="0 0.38 0" width="4.0" height="0.54" depth="1.75" color="#1565C0"></a-box>
+    <a-box position="-0.2 0.84 0.08" width="2.3" height="0.42" depth="1.50" color="#0D47A1"></a-box>
+    <a-box position="-1.15 0.80 0.08" width="0.08" height="0.36" depth="1.42" color="#90CAF9" material="opacity:0.65;transparent:true"></a-box>
+    <a-cylinder radius="0.34" height="0.22" color="#212121" rotation="90 0 0" position=" 1.32 0.34  0.84"></a-cylinder>
+    <a-cylinder radius="0.34" height="0.22" color="#212121" rotation="90 0 0" position="-1.32 0.34  0.84"></a-cylinder>
+    <a-cylinder radius="0.34" height="0.22" color="#212121" rotation="90 0 0" position=" 1.32 0.34 -0.84"></a-cylinder>
+    <a-cylinder radius="0.34" height="0.22" color="#212121" rotation="90 0 0" position="-1.32 0.34 -0.84"></a-cylinder>
+    <a-cylinder radius="0.18" height="0.02" color="#BDBDBD" rotation="90 0 0" position=" 1.32 0.34  0.96"></a-cylinder>
+    <a-cylinder radius="0.18" height="0.02" color="#BDBDBD" rotation="90 0 0" position="-1.32 0.34  0.96"></a-cylinder>
+    <a-cylinder radius="0.18" height="0.02" color="#BDBDBD" rotation="90 0 0" position=" 1.32 0.34 -0.96"></a-cylinder>
+    <a-cylinder radius="0.18" height="0.02" color="#BDBDBD" rotation="90 0 0" position="-1.32 0.34 -0.96"></a-cylinder>
+    <a-box position="-1.98 0.40  0.58" width="0.06" height="0.20" depth="0.38" color="#FFF9C4" material="emissive:#FFEE58;emissiveIntensity:0.6"></a-box>
+    <a-box position="-1.98 0.40 -0.58" width="0.06" height="0.20" depth="0.38" color="#FFF9C4" material="emissive:#FFEE58;emissiveIntensity:0.6"></a-box>
+    <a-box position=" 1.98 0.40  0.58" width="0.06" height="0.18" depth="0.34" color="#FF1744" material="emissive:#FF1744;emissiveIntensity:0.8"></a-box>
+    <a-box position=" 1.98 0.40 -0.58" width="0.06" height="0.18" depth="0.34" color="#FF1744" material="emissive:#FF1744;emissiveIntensity:0.8"></a-box>
+  </a-entity>
+
+  <!-- CAR 3 — White SUV, near lane, delayed -->
+  <a-entity animation="property:position;from:-55 0 12.5;to:55 0 12.5;dur:15000;loop:true;easing:linear;delay:5000">
+    <a-box position="0 0.42 0" width="4.2" height="0.62" depth="1.85" color="#ECEFF1"></a-box>
+    <a-box position="0.1 0.96 0.06" width="2.4" height="0.46" depth="1.60" color="#CFD8DC"></a-box>
+    <a-box position="1.22 0.84 0.06" width="0.08" height="0.38" depth="1.52" color="#90CAF9" material="opacity:0.65;transparent:true"></a-box>
+    <a-cylinder radius="0.36" height="0.24" color="#212121" rotation="90 0 0" position=" 1.42 0.36  0.88"></a-cylinder>
+    <a-cylinder radius="0.36" height="0.24" color="#212121" rotation="90 0 0" position="-1.42 0.36  0.88"></a-cylinder>
+    <a-cylinder radius="0.36" height="0.24" color="#212121" rotation="90 0 0" position=" 1.42 0.36 -0.88"></a-cylinder>
+    <a-cylinder radius="0.36" height="0.24" color="#212121" rotation="90 0 0" position="-1.42 0.36 -0.88"></a-cylinder>
+    <a-cylinder radius="0.19" height="0.02" color="#B0BEC5" rotation="90 0 0" position=" 1.42 0.36  1.01"></a-cylinder>
+    <a-cylinder radius="0.19" height="0.02" color="#B0BEC5" rotation="90 0 0" position="-1.42 0.36  1.01"></a-cylinder>
+    <a-cylinder radius="0.19" height="0.02" color="#B0BEC5" rotation="90 0 0" position=" 1.42 0.36 -1.01"></a-cylinder>
+    <a-cylinder radius="0.19" height="0.02" color="#B0BEC5" rotation="90 0 0" position="-1.42 0.36 -1.01"></a-cylinder>
+    <a-box position="2.12 0.44  0.62" width="0.06" height="0.22" depth="0.42" color="#FFF9C4" material="emissive:#FFEE58;emissiveIntensity:0.6"></a-box>
+    <a-box position="2.12 0.44 -0.62" width="0.06" height="0.22" depth="0.42" color="#FFF9C4" material="emissive:#FFEE58;emissiveIntensity:0.6"></a-box>
+    <a-box position="-2.12 0.44  0.62" width="0.06" height="0.20" depth="0.38" color="#FF1744" material="emissive:#FF1744;emissiveIntensity:0.8"></a-box>
+    <a-box position="-2.12 0.44 -0.62" width="0.06" height="0.20" depth="0.38" color="#FF1744" material="emissive:#FF1744;emissiveIntensity:0.8"></a-box>
+  </a-entity>
+
+  <!-- CAR 4 — Yellow taxi, far lane, right→left -->
+  <a-entity animation="property:position;from:55 0 15.5;to:-55 0 15.5;dur:8500;loop:true;easing:linear;delay:2500">
+    <a-box position="0 0.38 0" width="3.6" height="0.50" depth="1.65" color="#FDD835"></a-box>
+    <a-box position="-0.1 0.80 0.06" width="2.1" height="0.38" depth="1.42" color="#F9A825"></a-box>
+    <a-box position="-1.08 0.76 0.06" width="0.08" height="0.34" depth="1.36" color="#90CAF9" material="opacity:0.65;transparent:true"></a-box>
+    <a-cylinder radius="0.33" height="0.20" color="#212121" rotation="90 0 0" position=" 1.22 0.33  0.80"></a-cylinder>
+    <a-cylinder radius="0.33" height="0.20" color="#212121" rotation="90 0 0" position="-1.22 0.33  0.80"></a-cylinder>
+    <a-cylinder radius="0.33" height="0.20" color="#212121" rotation="90 0 0" position=" 1.22 0.33 -0.80"></a-cylinder>
+    <a-cylinder radius="0.33" height="0.20" color="#212121" rotation="90 0 0" position="-1.22 0.33 -0.80"></a-cylinder>
+    <a-cylinder radius="0.17" height="0.02" color="#BDBDBD" rotation="90 0 0" position=" 1.22 0.33  0.92"></a-cylinder>
+    <a-cylinder radius="0.17" height="0.02" color="#BDBDBD" rotation="90 0 0" position="-1.22 0.33  0.92"></a-cylinder>
+    <a-cylinder radius="0.17" height="0.02" color="#BDBDBD" rotation="90 0 0" position=" 1.22 0.33 -0.92"></a-cylinder>
+    <a-cylinder radius="0.17" height="0.02" color="#BDBDBD" rotation="90 0 0" position="-1.22 0.33 -0.92"></a-cylinder>
+    <a-box position="-1.82 0.38  0.54" width="0.06" height="0.18" depth="0.34" color="#FFF9C4" material="emissive:#FFEE58;emissiveIntensity:0.6"></a-box>
+    <a-box position="-1.82 0.38 -0.54" width="0.06" height="0.18" depth="0.34" color="#FFF9C4" material="emissive:#FFEE58;emissiveIntensity:0.6"></a-box>
+    <a-box position=" 1.82 0.38  0.54" width="0.06" height="0.16" depth="0.30" color="#FF1744" material="emissive:#FF1744;emissiveIntensity:0.8"></a-box>
+    <a-box position=" 1.82 0.38 -0.54" width="0.06" height="0.16" depth="0.30" color="#FF1744" material="emissive:#FF1744;emissiveIntensity:0.8"></a-box>
+  </a-entity>
+
+  <!-- ================================================================
+       FOREST — starts cleanly at Z=19 (behind road + kerb)
+       NO trees between Z=11 and Z=18 (road zone)
+       NO trees between X=11 and X=25 at Z=18–28 (parking lot zone)
+       ================================================================ -->
+
+  <!-- ROW 1 — Z=21. Skip X=11 to 25 (parking lot side) -->
+  <!-- Left side: X -40 to -12 -->
+  <a-entity position="-38 0 21"><a-cylinder radius="0.22" height="3.2" color="#5D4037" position="0 1.6 0"></a-cylinder><a-sphere radius="1.8" color="#2E7D32" position="0 4.1 0"></a-sphere><a-sphere radius="1.3" color="#388E3C" position="-1.2 3.4 0.3"></a-sphere><a-sphere radius="1.2" color="#1B5E20" position="1.3 3.5 -0.2"></a-sphere><a-sphere radius="1.1" color="#43A047" position="0.3 5.0 0"></a-sphere></a-entity>
+  <a-entity position="-32 0 21"><a-cylinder radius="0.24" height="3.6" color="#4E342E" position="0 1.8 0"></a-cylinder><a-sphere radius="2.0" color="#33691E" position="0 4.6 0"></a-sphere><a-sphere radius="1.4" color="#2E7D32" position="1.4 3.8 0.2"></a-sphere><a-sphere radius="1.3" color="#388E3C" position="-1.3 4.0 -0.2"></a-sphere><a-sphere radius="1.2" color="#1B5E20" position="0.2 5.6 0"></a-sphere></a-entity>
+  <a-entity position="-26 0 21"><a-cylinder radius="0.20" height="3.0" color="#5D4037" position="0 1.5 0"></a-cylinder><a-sphere radius="1.7" color="#2E7D32" position="0 3.8 0"></a-sphere><a-sphere radius="1.2" color="#388E3C" position="-1.1 3.2 0.2"></a-sphere><a-sphere radius="1.0" color="#1B5E20" position="1.0 3.3 -0.1"></a-sphere><a-sphere radius="0.9" color="#43A047" position="0.2 4.6 0.1"></a-sphere></a-entity>
+  <a-entity position="-20 0 21"><a-cylinder radius="0.23" height="3.4" color="#4E342E" position="0 1.7 0"></a-cylinder><a-sphere radius="1.9" color="#33691E" position="0 4.3 0"></a-sphere><a-sphere radius="1.3" color="#2E7D32" position="1.2 3.6 0.2"></a-sphere><a-sphere radius="1.2" color="#388E3C" position="-1.1 3.7 -0.1"></a-sphere><a-sphere radius="1.0" color="#43A047" position="0.1 5.2 0.1"></a-sphere></a-entity>
+  <a-entity position="-14 0 21"><a-cylinder radius="0.21" height="3.1" color="#5D4037" position="0 1.55 0"></a-cylinder><a-sphere radius="1.7" color="#2E7D32" position="0 3.9 0"></a-sphere><a-sphere radius="1.2" color="#388E3C" position="-1.0 3.3 0.2"></a-sphere><a-sphere radius="1.1" color="#1B5E20" position="1.1 3.4 -0.1"></a-sphere><a-sphere radius="0.9" color="#43A047" position="0.2 4.7 0.1"></a-sphere></a-entity>
+  <!-- Centre: X -10 to 9 (clear of parking) -->
+  <a-entity position="-8 0 21"><a-cylinder radius="0.25" height="3.8" color="#4E342E" position="0 1.9 0"></a-cylinder><a-sphere radius="2.1" color="#33691E" position="0 4.8 0"></a-sphere><a-sphere radius="1.5" color="#2E7D32" position="1.4 4.0 0.2"></a-sphere><a-sphere radius="1.4" color="#388E3C" position="-1.3 4.1 -0.2"></a-sphere><a-sphere radius="1.2" color="#1B5E20" position="0.2 5.8 0"></a-sphere></a-entity>
+  <a-entity position="-2 0 21"><a-cylinder radius="0.20" height="2.9" color="#5D4037" position="0 1.45 0"></a-cylinder><a-sphere radius="1.6" color="#2E7D32" position="0 3.6 0"></a-sphere><a-sphere radius="1.1" color="#388E3C" position="-0.9 3.1 0.2"></a-sphere><a-sphere radius="1.0" color="#1B5E20" position="1.0 3.2 -0.1"></a-sphere><a-sphere radius="0.85" color="#43A047" position="0.2 4.4 0.1"></a-sphere></a-entity>
+  <a-entity position="4 0 21"><a-cylinder radius="0.22" height="3.3" color="#4E342E" position="0 1.65 0"></a-cylinder><a-sphere radius="1.8" color="#33691E" position="0 4.1 0"></a-sphere><a-sphere radius="1.3" color="#2E7D32" position="1.2 3.5 0.2"></a-sphere><a-sphere radius="1.2" color="#388E3C" position="-1.1 3.6 -0.1"></a-sphere><a-sphere radius="1.0" color="#43A047" position="0.2 5.0 0.1"></a-sphere></a-entity>
+  <a-entity position="9 0 21"><a-cylinder radius="0.21" height="3.0" color="#5D4037" position="0 1.5 0"></a-cylinder><a-sphere radius="1.7" color="#2E7D32" position="0 3.8 0"></a-sphere><a-sphere radius="1.2" color="#388E3C" position="-1.0 3.2 0.2"></a-sphere><a-sphere radius="1.1" color="#1B5E20" position="1.1 3.3 -0.1"></a-sphere><a-sphere radius="0.9" color="#43A047" position="0.2 4.6 0.1"></a-sphere></a-entity>
+  <!-- Right side: X=26 onwards (clear of parking lot X=12–24) -->
+  <a-entity position="27 0 21"><a-cylinder radius="0.24" height="3.5" color="#4E342E" position="0 1.75 0"></a-cylinder><a-sphere radius="1.9" color="#33691E" position="0 4.4 0"></a-sphere><a-sphere radius="1.3" color="#2E7D32" position="1.2 3.7 0.2"></a-sphere><a-sphere radius="1.2" color="#388E3C" position="-1.1 3.8 -0.1"></a-sphere><a-sphere radius="1.0" color="#43A047" position="0.1 5.3 0.1"></a-sphere></a-entity>
+  <a-entity position="33 0 21"><a-cylinder radius="0.22" height="3.2" color="#5D4037" position="0 1.6 0"></a-cylinder><a-sphere radius="1.8" color="#2E7D32" position="0 4.0 0"></a-sphere><a-sphere radius="1.3" color="#388E3C" position="-1.2 3.4 0.3"></a-sphere><a-sphere radius="1.2" color="#1B5E20" position="1.3 3.5 -0.2"></a-sphere><a-sphere radius="1.1" color="#43A047" position="0.3 4.9 0"></a-sphere></a-entity>
+  <a-entity position="39 0 21"><a-cylinder radius="0.23" height="3.4" color="#4E342E" position="0 1.7 0"></a-cylinder><a-sphere radius="1.9" color="#33691E" position="0 4.2 0"></a-sphere><a-sphere radius="1.3" color="#2E7D32" position="1.2 3.5 0.2"></a-sphere><a-sphere radius="1.2" color="#388E3C" position="-1.1 3.6 -0.1"></a-sphere><a-sphere radius="1.0" color="#43A047" position="0.2 5.1 0.1"></a-sphere></a-entity>
+
+  <!-- ROW 2 — Z=27. Parking lot ends at Z=27, so place trees from Z=29 on right side, Z=27 on left -->
+  <!-- Full width here since parking ends -->
+  <a-entity position="-38 0 27"><a-cylinder radius="0.26" height="4.0" color="#4E342E" position="0 2.0 0"></a-cylinder><a-sphere radius="2.2" color="#1B5E20" position="0 5.0 0"></a-sphere><a-sphere radius="1.6" color="#2E7D32" position="1.5 4.2 0.2"></a-sphere><a-sphere radius="1.5" color="#388E3C" position="-1.4 4.3 -0.2"></a-sphere><a-sphere radius="1.3" color="#43A047" position="0.2 6.1 0"></a-sphere></a-entity>
+  <a-entity position="-32 0 27"><a-cylinder radius="0.22" height="3.3" color="#5D4037" position="0 1.65 0"></a-cylinder><a-sphere radius="1.9" color="#2E7D32" position="0 4.2 0"></a-sphere><a-sphere radius="1.3" color="#388E3C" position="-1.2 3.5 0.2"></a-sphere><a-sphere radius="1.2" color="#1B5E20" position="1.3 3.6 -0.2"></a-sphere><a-sphere radius="1.1" color="#43A047" position="0.2 5.1 0.1"></a-sphere></a-entity>
+  <a-entity position="-26 0 27"><a-cylinder radius="0.24" height="3.6" color="#4E342E" position="0 1.8 0"></a-cylinder><a-sphere radius="2.0" color="#33691E" position="0 4.5 0"></a-sphere><a-sphere radius="1.4" color="#2E7D32" position="1.3 3.8 0.2"></a-sphere><a-sphere radius="1.3" color="#388E3C" position="-1.2 3.9 -0.1"></a-sphere><a-sphere radius="1.1" color="#1B5E20" position="0.2 5.4 0.1"></a-sphere></a-entity>
+  <a-entity position="-20 0 27"><a-cylinder radius="0.21" height="3.1" color="#5D4037" position="0 1.55 0"></a-cylinder><a-sphere radius="1.7" color="#2E7D32" position="0 3.9 0"></a-sphere><a-sphere radius="1.2" color="#388E3C" position="-1.0 3.3 0.2"></a-sphere><a-sphere radius="1.1" color="#1B5E20" position="1.1 3.4 -0.1"></a-sphere><a-sphere radius="0.95" color="#43A047" position="0.2 4.7 0.1"></a-sphere></a-entity>
+  <a-entity position="-14 0 27"><a-cylinder radius="0.25" height="3.8" color="#4E342E" position="0 1.9 0"></a-cylinder><a-sphere radius="2.1" color="#33691E" position="0 4.7 0"></a-sphere><a-sphere radius="1.5" color="#2E7D32" position="1.4 4.0 0.2"></a-sphere><a-sphere radius="1.4" color="#388E3C" position="-1.3 4.1 -0.2"></a-sphere><a-sphere radius="1.2" color="#1B5E20" position="0.2 5.7 0"></a-sphere></a-entity>
+  <a-entity position="-8 0 27"><a-cylinder radius="0.22" height="3.3" color="#5D4037" position="0 1.65 0"></a-cylinder><a-sphere radius="1.8" color="#2E7D32" position="0 4.1 0"></a-sphere><a-sphere radius="1.3" color="#388E3C" position="-1.1 3.5 0.2"></a-sphere><a-sphere radius="1.2" color="#1B5E20" position="1.2 3.6 -0.1"></a-sphere><a-sphere radius="1.0" color="#43A047" position="0.2 5.0 0.1"></a-sphere></a-entity>
+  <a-entity position="-2 0 27"><a-cylinder radius="0.20" height="3.0" color="#4E342E" position="0 1.5 0"></a-cylinder><a-sphere radius="1.7" color="#33691E" position="0 3.8 0"></a-sphere><a-sphere radius="1.2" color="#2E7D32" position="1.1 3.2 0.2"></a-sphere><a-sphere radius="1.1" color="#388E3C" position="-1.0 3.3 -0.1"></a-sphere><a-sphere radius="0.9" color="#43A047" position="0.1 4.6 0.1"></a-sphere></a-entity>
+  <a-entity position="4 0 27"><a-cylinder radius="0.24" height="3.5" color="#5D4037" position="0 1.75 0"></a-cylinder><a-sphere radius="1.9" color="#2E7D32" position="0 4.3 0"></a-sphere><a-sphere radius="1.3" color="#388E3C" position="-1.2 3.6 0.2"></a-sphere><a-sphere radius="1.2" color="#1B5E20" position="1.3 3.7 -0.1"></a-sphere><a-sphere radius="1.0" color="#43A047" position="0.2 5.2 0.1"></a-sphere></a-entity>
+  <a-entity position="10 0 27"><a-cylinder radius="0.23" height="3.4" color="#4E342E" position="0 1.7 0"></a-cylinder><a-sphere radius="2.0" color="#33691E" position="0 4.2 0"></a-sphere><a-sphere radius="1.4" color="#2E7D32" position="1.3 3.5 0.2"></a-sphere><a-sphere radius="1.3" color="#388E3C" position="-1.2 3.6 -0.1"></a-sphere><a-sphere radius="1.1" color="#43A047" position="0.2 5.1 0.1"></a-sphere></a-entity>
+  <a-entity position="17 0 27"><a-cylinder radius="0.21" height="3.2" color="#5D4037" position="0 1.6 0"></a-cylinder><a-sphere radius="1.8" color="#2E7D32" position="0 4.0 0"></a-sphere><a-sphere radius="1.3" color="#388E3C" position="-1.1 3.4 0.2"></a-sphere><a-sphere radius="1.2" color="#1B5E20" position="1.2 3.5 -0.1"></a-sphere><a-sphere radius="1.0" color="#43A047" position="0.2 4.9 0.1"></a-sphere></a-entity>
+  <a-entity position="23 0 27"><a-cylinder radius="0.26" height="4.0" color="#4E342E" position="0 2.0 0"></a-cylinder><a-sphere radius="2.2" color="#1B5E20" position="0 5.0 0"></a-sphere><a-sphere radius="1.6" color="#2E7D32" position="1.5 4.2 0.2"></a-sphere><a-sphere radius="1.5" color="#388E3C" position="-1.4 4.3 -0.2"></a-sphere><a-sphere radius="1.3" color="#43A047" position="0.2 6.0 0"></a-sphere></a-entity>
+  <a-entity position="29 0 27"><a-cylinder radius="0.22" height="3.3" color="#5D4037" position="0 1.65 0"></a-cylinder><a-sphere radius="1.9" color="#2E7D32" position="0 4.2 0"></a-sphere><a-sphere radius="1.3" color="#388E3C" position="-1.2 3.5 0.2"></a-sphere><a-sphere radius="1.2" color="#1B5E20" position="1.3 3.6 -0.2"></a-sphere><a-sphere radius="1.1" color="#43A047" position="0.2 5.1 0.1"></a-sphere></a-entity>
+  <a-entity position="35 0 27"><a-cylinder radius="0.24" height="3.6" color="#4E342E" position="0 1.8 0"></a-cylinder><a-sphere radius="2.0" color="#33691E" position="0 4.5 0"></a-sphere><a-sphere radius="1.4" color="#2E7D32" position="1.3 3.8 0.2"></a-sphere><a-sphere radius="1.3" color="#388E3C" position="-1.2 3.9 -0.1"></a-sphere><a-sphere radius="1.1" color="#1B5E20" position="0.2 5.4 0.1"></a-sphere></a-entity>
+
+  <!-- ROW 3 — Z=34, full width, taller trees -->
+  <a-entity position="-38 0 34"><a-cylinder radius="0.28" height="5.0" color="#4E342E" position="0 2.5 0"></a-cylinder><a-sphere radius="2.6" color="#1B5E20" position="0 6.2 0"></a-sphere><a-sphere radius="1.8" color="#2E7D32" position="1.8 5.2 0.3"></a-sphere><a-sphere radius="1.7" color="#388E3C" position="-1.7 5.4 -0.3"></a-sphere><a-sphere radius="1.5" color="#33691E" position="0.2 7.4 0"></a-sphere></a-entity>
+  <a-entity position="-28 0 34"><a-cylinder radius="0.27" height="4.8" color="#5D4037" position="0 2.4 0"></a-cylinder><a-sphere radius="2.4" color="#2E7D32" position="0 6.0 0"></a-sphere><a-sphere radius="1.7" color="#388E3C" position="-1.7 5.1 0.3"></a-sphere><a-sphere radius="1.6" color="#1B5E20" position="1.8 5.2 -0.3"></a-sphere><a-sphere radius="1.4" color="#43A047" position="0.2 7.1 0.1"></a-sphere></a-entity>
+  <a-entity position="-18 0 34"><a-cylinder radius="0.30" height="5.2" color="#4E342E" position="0 2.6 0"></a-cylinder><a-sphere radius="2.8" color="#33691E" position="0 6.5 0"></a-sphere><a-sphere radius="2.0" color="#2E7D32" position="2.0 5.5 0.2"></a-sphere><a-sphere radius="1.9" color="#388E3C" position="-1.9 5.6 -0.2"></a-sphere><a-sphere radius="1.7" color="#1B5E20" position="0.2 7.8 0"></a-sphere></a-entity>
+  <a-entity position="-8 0 34"><a-cylinder radius="0.26" height="4.6" color="#5D4037" position="0 2.3 0"></a-cylinder><a-sphere radius="2.4" color="#2E7D32" position="0 5.8 0"></a-sphere><a-sphere radius="1.7" color="#388E3C" position="-1.6 5.0 0.2"></a-sphere><a-sphere radius="1.6" color="#1B5E20" position="1.7 5.1 -0.2"></a-sphere><a-sphere radius="1.4" color="#43A047" position="0.2 7.0 0.1"></a-sphere></a-entity>
+  <a-entity position="2 0 34"><a-cylinder radius="0.29" height="5.0" color="#4E342E" position="0 2.5 0"></a-cylinder><a-sphere radius="2.7" color="#1B5E20" position="0 6.3 0"></a-sphere><a-sphere radius="1.9" color="#2E7D32" position="1.9 5.3 0.2"></a-sphere><a-sphere radius="1.8" color="#388E3C" position="-1.8 5.4 -0.2"></a-sphere><a-sphere radius="1.6" color="#33691E" position="0.2 7.6 0"></a-sphere></a-entity>
+  <a-entity position="12 0 34"><a-cylinder radius="0.27" height="4.8" color="#5D4037" position="0 2.4 0"></a-cylinder><a-sphere radius="2.5" color="#2E7D32" position="0 6.0 0"></a-sphere><a-sphere radius="1.8" color="#388E3C" position="-1.7 5.1 0.3"></a-sphere><a-sphere radius="1.7" color="#1B5E20" position="1.8 5.2 -0.3"></a-sphere><a-sphere radius="1.5" color="#43A047" position="0.2 7.2 0.1"></a-sphere></a-entity>
+  <a-entity position="22 0 34"><a-cylinder radius="0.30" height="5.2" color="#4E342E" position="0 2.6 0"></a-cylinder><a-sphere radius="2.8" color="#33691E" position="0 6.5 0"></a-sphere><a-sphere radius="2.0" color="#2E7D32" position="2.0 5.5 0.2"></a-sphere><a-sphere radius="1.9" color="#388E3C" position="-1.9 5.6 -0.2"></a-sphere><a-sphere radius="1.7" color="#1B5E20" position="0.2 7.8 0"></a-sphere></a-entity>
+  <a-entity position="32 0 34"><a-cylinder radius="0.27" height="4.8" color="#5D4037" position="0 2.4 0"></a-cylinder><a-sphere radius="2.4" color="#2E7D32" position="0 6.0 0"></a-sphere><a-sphere radius="1.7" color="#388E3C" position="-1.6 5.1 0.3"></a-sphere><a-sphere radius="1.6" color="#1B5E20" position="1.7 5.2 -0.3"></a-sphere><a-sphere radius="1.4" color="#43A047" position="0.2 7.1 0.1"></a-sphere></a-entity>
+
+  <!-- Dense forest backdrop wall -->
+  <a-box position="0 4.5 44" width="200" depth="2.0" height="9.0" color="#1a3d18" material="roughness:1;opacity:0.95;transparent:true"></a-box>
+  <a-box position="0 6.0 48" width="200" depth="2.5" height="7.0" color="#142e12" material="roughness:1;opacity:0.85;transparent:true"></a-box>
+  <a-box position="0 7.0 52" width="200" depth="3.0" height="6.0" color="#0f2210" material="roughness:1;opacity:0.75;transparent:true"></a-box>
+
+  <!-- ================================================================
+       NEAR SCENE TREES — flanking patio, well clear of road (Z<11)
+       ================================================================ -->
+  <a-entity position="-12 0 -6">
+    <a-cylinder radius="0.22" height="3.2" color="#5D4037" position="0 1.6 0"></a-cylinder>
+    <a-sphere radius="1.6" color="#2E7D32" position="0 4.0 0"></a-sphere>
+    <a-sphere radius="1.2" color="#388E3C" position="1.1 3.4 0.3"></a-sphere>
+    <a-sphere radius="1.1" color="#1B5E20" position="-1.0 3.5 0.2"></a-sphere>
+    <a-sphere radius="1.0" color="#43A047" position="0.3 4.8 0.1"></a-sphere>
+  </a-entity>
+  <a-entity position="12 0 -7">
+    <a-cylinder radius="0.24" height="3.6" color="#4E342E" position="0 1.8 0"></a-cylinder>
+    <a-sphere radius="1.8" color="#33691E" position="0 4.4 0"></a-sphere>
+    <a-sphere radius="1.3" color="#43A047" position="-1.2 3.7 0.2"></a-sphere>
+    <a-sphere radius="1.2" color="#2E7D32" position="1.3 3.8 -0.2"></a-sphere>
+    <a-sphere radius="1.1" color="#1B5E20" position="0.2 5.2 0"></a-sphere>
+  </a-entity>
+  <a-entity position="-13 0 2">
+    <a-cylinder radius="0.20" height="2.9" color="#5D4037" position="0 1.45 0"></a-cylinder>
+    <a-sphere radius="1.5" color="#2E7D32" position="0 3.5 0"></a-sphere>
+    <a-sphere radius="1.1" color="#388E3C" position="1.0 3.0 0.2"></a-sphere>
+    <a-sphere radius="1.0" color="#1B5E20" position="-0.9 3.1 -0.2"></a-sphere>
+    <a-sphere radius="0.9" color="#43A047" position="0 4.2 0.1"></a-sphere>
+  </a-entity>
+  <a-entity position="13 0 2">
+    <a-cylinder radius="0.21" height="3.0" color="#4E342E" position="0 1.5 0"></a-cylinder>
+    <a-sphere radius="1.6" color="#33691E" position="0 3.7 0"></a-sphere>
+    <a-sphere radius="1.1" color="#2E7D32" position="-1.0 3.1 0.1"></a-sphere>
+    <a-sphere radius="1.05" color="#388E3C" position="1.1 3.2 -0.1"></a-sphere>
+    <a-sphere radius="0.9" color="#1B5E20" position="0.2 4.4 0.2"></a-sphere>
+  </a-entity>
+
+  <!-- ================================================================
+       PATH STONES
+       ================================================================ -->
+  <a-box position="0 0.022 5.8"  width="0.9" height="0.03" depth="0.7" color="#C8B8A8"></a-box>
+  <a-box position="0 0.022 6.6"  width="0.9" height="0.03" depth="0.7" color="#B8A890"></a-box>
+  <a-box position="0 0.022 7.4"  width="0.9" height="0.03" depth="0.7" color="#C0B0A0"></a-box>
+  <a-box position="0 0.022 8.2"  width="0.9" height="0.03" depth="0.7" color="#B8A890"></a-box>
+  <a-box position="0 0.022 9.0"  width="0.9" height="0.03" depth="0.7" color="#C8B8A8"></a-box>
+  <a-box position="0 0.022 9.8"  width="0.9" height="0.03" depth="0.7" color="#C0B0A0"></a-box>
+  <a-box position="0 0.022 10.6" width="0.9" height="0.03" depth="0.7" color="#B8A890"></a-box>
+
+  <!-- ================================================================
+       CAMERA
+       ================================================================ -->
+  <a-entity id="rig" position="0 1.6 3.0">
+    <a-camera look-controls wasd-controls="acceleration:12">
+      <a-cursor color="#ffffff" fuse="false"></a-cursor>
+    </a-camera>
+  </a-entity>
+
+</a-scene>
+</body>
+</html>
